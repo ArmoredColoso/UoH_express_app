@@ -1,0 +1,17 @@
+services:
+  express_app:
+    image: armoredcoloso/express_app
+    ports:
+      - "127.0.0.1:8080:8080"
+    container_name: express_app
+
+  watchtower:
+    image: nickfedor/watchtower
+    container_name: watchtower
+    depends_on:
+      - express_app
+    command: express_app
+    environment:
+      -  WATCHTOWER_POLL_INTERVAL=60 # Poll every 60 seconds
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
